@@ -544,6 +544,6 @@ export const ui = {
   homeLinkLabel: `${company.name}, back to top`,
   openMenu: "Open menu",
   closeMenu: "Close menu",
-  /** The two lines of the temporary text logo. */
-  logo: { mark: company.shortName, subtitle: "Information Technologies" },
+  /** Alternative text of the logo image (src/assets/brand/asp-logo.png). */
+  logo: { alt: company.name },
 };

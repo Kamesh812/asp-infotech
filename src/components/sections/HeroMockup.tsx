@@ -1,5 +1,6 @@
 import { FileSearch, FileText, FolderTree, Search, Settings, ScanLine, Upload } from "lucide-react";
 import { hero } from "@/lib/content";
+import { LogoImage } from "@/components/ui/Logo";
 
 /** A grey placeholder bar, standing in for text inside the mockup. */
 function Bar({ className }: { className: string }) {
@@ -118,7 +119,9 @@ export function HeroMockup() {
         </div>
 
         <div className="mt-3 flex justify-end">
-          <span className="rounded-sm border-2 border-sun px-2 py-0.5 text-[10px] font-bold text-ink">ASP</span>
+          <span className="rounded-sm border-2 border-sun px-1.5 py-1">
+            <LogoImage alt="" sizes="48px" className="h-3.5 w-auto" />
+          </span>
         </div>
       </div>
     </div>

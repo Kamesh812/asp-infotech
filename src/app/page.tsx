@@ -19,7 +19,7 @@ import { RevealObserver } from "@/components/ui/RevealObserver";
 export default function HomePage() {
   return (
     <>
-      <Navbar links={navLinks} quote={quoteLink} labels={ui} logo={<Logo />} />
+      <Navbar links={navLinks} quote={quoteLink} labels={ui} logo={<Logo eager />} />
       <main id="main">
         <Hero />
         <About />

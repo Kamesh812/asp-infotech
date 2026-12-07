@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { HEXAGON_CLIP as HEX, revealDelay } from "@/lib/utils";
 
@@ -21,11 +22,11 @@ const POSITIONS = [
 
 /**
  * The honeycomb diagram from the reference design: a deep-blue centre
- * hexagon with the company mark, surrounded by six white hexagons with an
+ * hexagon with the company logo, surrounded by six white hexagons with an
  * icon and a label. Sizes use container query units (cqw), so the whole
  * diagram scales as one piece on any screen. Cells fade in one after another.
  */
-export function Honeycomb({ center, cells }: { center: string; cells: Cell[] }) {
+export function Honeycomb({ center, cells }: { center: ReactNode; cells: Cell[] }) {
   return (
     <div className="@container mx-auto aspect-[2.5/2.6] w-full max-w-[520px]">
       <div className="relative h-full w-full">
@@ -57,7 +58,7 @@ export function Honeycomb({ center, cells }: { center: string; cells: Cell[] }) 
           <div style={{ clipPath: HEX }} className="h-full w-full animate-hex-pulse bg-brand opacity-0" />
         </div>
 
-        {/* Centre: deep-blue ring with a cyan core, like the reference */}
+        {/* Centre: deep-blue ring with a white core holding the ASP logo */}
         <div
           data-reveal="pop"
           className="absolute top-1/3 left-[30%] h-1/3 w-[40%] p-[1.6cqw] drop-shadow-[0_14px_24px_rgb(11_74_156/0.35)]"
@@ -65,11 +66,9 @@ export function Honeycomb({ center, cells }: { center: string; cells: Cell[] }) 
           <div style={{ clipPath: HEX }} className="grid h-full w-full place-items-center bg-navy">
             <div
               style={{ clipPath: HEX }}
-              className="grid h-[76%] w-[76%] place-items-center bg-brand"
+              className="grid h-[76%] w-[76%] place-items-center bg-white"
             >
-              <span className="text-[clamp(1.25rem,7cqw,2.25rem)] font-bold tracking-tight text-white">
-                {center}
-              </span>
+              <span className="flex w-[94%] justify-center">{center}</span>
             </div>
           </div>
         </div>

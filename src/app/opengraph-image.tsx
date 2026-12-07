@@ -1,5 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { company, hero } from "@/lib/content";
+import { company, hero, ui } from "@/lib/content";
 
 /*
  * The preview image shown when the site's link is shared (WhatsApp,
@@ -11,7 +13,13 @@ export const alt = `${company.name}: ${company.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  // The logo with a transparent background, so it sits on the dark
+  // gradient. Satori needs images as data URLs, so the file is read and
+  // base64-encoded here.
+  const logo = await readFile(join(process.cwd(), "src/assets/brand/asp-logo.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -27,11 +35,8 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="64" height="72" viewBox="0 0 32 36">
-            <path d="M16 1 31 9.5v17L16 35 1 26.5v-17z" fill="#00a8e8" />
-            <path d="M16 9.5 23.5 13.75v8.5L16 26.5l-7.5-4.25v-8.5z" fill="#fff" />
-          </svg>
-          <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>{company.name}</div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Satori draws plain <img> only */}
+          <img src={logoSrc} alt={ui.logo.alt} width={261} height={90} />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

@@ -2,6 +2,7 @@ import { about, company } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Honeycomb } from "@/components/ui/Honeycomb";
+import { LogoImage } from "@/components/ui/Logo";
 import { revealDelay } from "@/lib/utils";
 
 /** Small decorative dots and rings around the frame, like the reference's circuit pattern. */
@@ -57,7 +58,7 @@ export function About() {
               <span className="sr-only">{company.name} service areas</span>
             </div>
             <div className="px-6 py-10 md:px-16 md:py-14">
-              <Honeycomb center={company.shortName} cells={about.honeycomb} />
+              <Honeycomb center={<LogoImage sizes="200px" className="h-auto w-full" />} cells={about.honeycomb} />
             </div>
           </div>
         </div>
