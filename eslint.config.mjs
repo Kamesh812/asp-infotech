@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Comparison build made by scripts/verify.ps1 (inline CSS on)
+    "out-inline/**",
   ]),
 ]);
 

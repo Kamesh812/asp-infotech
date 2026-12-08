@@ -16,6 +16,10 @@
 # next.js
 /.next/
 /out/
+# comparison build and deployment packages (scripts/verify.ps1, deploy step)
+/out-inline/
+/asp-website*.zip
+/deploy/verify-report.txt
 
 # production
 /build
