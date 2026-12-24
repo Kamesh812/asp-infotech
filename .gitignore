@@ -20,6 +20,9 @@
 /out-inline/
 /asp-website*.zip
 /deploy/verify-report.txt
+/deploy/backups/
+/deploy/audit-evidence/
+/deploy/release-*/
 
 # production
 /build
