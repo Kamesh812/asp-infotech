@@ -1,0 +1,65 @@
+"use client";
+
+import { m, type Variants } from "motion/react";
+import { EASE } from "./Motion";
+
+const line: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
+
+// Each word rises out of a mask (its own clipped box), sharpening from
+// transparent: clip-path, opacity and y together.
+const word: Variants = {
+  hidden: { y: "105%", opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
+  show: {
+    y: "0%",
+    opacity: 1,
+    clipPath: "inset(0% 0% -20% 0%)",
+    transition: { duration: 0.8, ease: EASE },
+  },
+};
+
+/**
+ * The hero headline, word by word. Lives inside the server-rendered <h1>,
+ * so the heading text stays in the page HTML. `gradientLine` gets the brand
+ * gradient: each of its words carries a slice of one gradient, so the line
+ * still reads as a single sweep of colour.
+ */
+export function WordReveal({ lines, gradientLine }: { lines: string[]; gradientLine?: number }) {
+  return (
+    <m.span data-motion="" variants={line} className="block">
+      {lines.map((text, lineIndex) => {
+        const words = text.split(" ");
+        const gradient = lineIndex === gradientLine;
+        return (
+          <span key={text} className="block">
+            {words.map((w, i) => (
+              <span key={i}>
+                <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                  <m.span
+                    data-motion=""
+                    variants={word}
+                    className={
+                      gradient
+                        ? "inline-block bg-linear-to-r from-brand-light via-brand to-brand-strong bg-clip-text text-transparent"
+                        : "inline-block"
+                    }
+                    style={
+                      gradient
+                        ? {
+                            backgroundSize: `${words.length * 100}% 100%`,
+                            backgroundPosition: words.length > 1 ? `${(i / (words.length - 1)) * 100}% 0` : "0 0",
+                          }
+                        : undefined
+                    }
+                  >
+                    {w}
+                  </m.span>
+                </span>
+                {i < words.length - 1 && " "}
+              </span>
+            ))}
+          </span>
+        );
+      })}
+    </m.span>
+  );
+}

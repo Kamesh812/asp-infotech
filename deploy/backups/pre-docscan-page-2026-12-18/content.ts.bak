@@ -1,0 +1,1261 @@
+/**
+ * All website copy for ASP Information Technologies, in one place.
+ *
+ * SOURCE OF TRUTH: the content document supplied by the client contact
+ * (December 2026). Company facts, service descriptions, the 11 process
+ * stages, industries and contact details are taken from that document,
+ * word for word or with only spelling and punctuation tidied.
+ *
+ * Rules for editing this file:
+ * - Do not add company statistics, testimonials, certifications, customer
+ *   names or an email address unless the client confirms them.
+ * - Section headings and button labels are interface text and can be
+ *   changed freely; company information cannot.
+ * - Components read everything from here, so text changes need no JSX edits.
+ */
+
+import {
+  Barcode,
+  Briefcase,
+  Building,
+  ClipboardCheck,
+  CloudUpload,
+  Database,
+  DraftingCompass,
+  FileOutput,
+  FileSearch,
+  FileStack,
+  FileText,
+  FolderCog,
+  FolderTree,
+  HardHat,
+  HeartPulse,
+  Keyboard,
+  Landmark,
+  ListChecks,
+  Laptop,
+  Map,
+  MonitorCog,
+  Printer,
+  ReceiptText,
+  Scale,
+  ScanBarcode,
+  ScanLine,
+  ScanText,
+  Search,
+  ShieldCheck,
+  Tags,
+  Truck,
+  Users,
+  Wallet,
+  Archive,
+  BrickWall,
+  Building2,
+  ClipboardList,
+  Droplets,
+  Factory,
+  FileImage,
+  Hammer,
+  LayoutGrid,
+  Monitor,
+  Package,
+  PackageOpen,
+  PaintRoller,
+  PanelsTopLeft,
+  PenLine,
+  SearchCheck,
+  Settings,
+  Sheet,
+  ShowerHead,
+  SprayCan,
+  Wrench,
+  Zap,
+  Handshake,
+  Layers,
+  MessageSquare,
+  ClipboardPen,
+  Compass,
+  FileSignature,
+  ArrowRightLeft,
+  Workflow,
+  CalendarSearch,
+} from "lucide-react";
+import type { ContactDetails, Feature, NavLink, Photo, ProcessStep, Service, ServiceCategory } from "@/types";
+
+/* ------------------------------------------------------------------ */
+/* Photos                                                              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Free photos from Unsplash (https://unsplash.com/license), chosen to match
+ * each piece of content. They load from images.unsplash.com and are resized
+ * and converted by next/image. Credits are listed in the README.
+ */
+const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=75`;
+
+export const photos = {
+  /** Homepage hero background (December 2026): a business meeting around a table. */
+  hero: {
+    src: unsplash("photo-1517048676732-d65bc937f952"),
+    alt: "People in a business meeting around a table with documents and notebooks",
+    credit: { name: "Dylan Gillis", url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952" },
+  },
+  scanning: {
+    src: unsplash("photo-1666101041092-468eb2818c87"),
+    alt: "An office worker scanning documents on a large office scanner",
+    credit: { name: "Centre for Ageing Better", url: "https://unsplash.com/photos/a-person-holding-a-tablet-q4-N9h6vx8w" },
+  },
+  businessDocuments: {
+    src: unsplash("photo-1583521214690-73421a1829a9"),
+    alt: "Tall stacks of paper documents and file folders in an office",
+    credit: { name: "Wesley Tingey", url: "https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE" },
+  },
+  largeFormat: {
+    src: unsplash("photo-1542621334-a254cf47733d"),
+    alt: "A pencil and ruler on a detailed engineering drawing",
+    credit: { name: "Sven Mieke", url: "https://unsplash.com/photos/brown-pencil-on-white-printing-paper-fteR0e2BzKo" },
+  },
+  medical: {
+    src: unsplash("photo-1652787542567-f86c0b4c0269"),
+    alt: "A stethoscope resting on handwritten medical notes beside a laptop",
+    credit: { name: "Abdulai Sayni", url: "https://unsplash.com/photos/a-notebook-with-a-stethoscope-on-top-of-it-next-to-a-laptop-u2EjDa_hYJI" },
+  },
+  humanResources: {
+    src: unsplash("photo-1569235186275-626cb53b83ce"),
+    alt: "An open filing cabinet drawer full of paper record cards",
+    credit: { name: "Maksym Kaharlytskyi", url: "https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg" },
+  },
+  legal: {
+    src: unsplash("photo-1763729805496-b5dbf7f00c79"),
+    alt: "A man signing a printed document with a pen",
+    credit: { name: "Jakub Żerdzicki", url: "https://unsplash.com/photos/man-signing-a-document-with-a-pen-QI6NLgN5XnM" },
+  },
+  documentManagement: {
+    src: unsplash("photo-1544396821-4dd40b938ad3"),
+    alt: "Rows of labelled ring binders organized on office shelves",
+    credit: { name: "Viktor Talashuk", url: "https://unsplash.com/photos/colorful-ring-binders-on-office-shelves-05HLFQu8bFw" },
+  },
+  dataEntry: {
+    src: unsplash("photo-1783115259399-3a5a3e0e4592"),
+    alt: "Hands typing on a laptop that shows a data spreadsheet",
+    credit: { name: "Gorilla ROI Data Connector", url: "https://unsplash.com/photos/hands-typing-on-a-laptop-displaying-a-data-spreadsheet-9fZuqBYlV1w" },
+  },
+  onsiteScanning: {
+    src: unsplash("photo-1775163035702-06e47ba88857"),
+    alt: "A person feeding documents into a multifunction scanner in an office",
+    credit: { name: "Olena Kholina", url: "https://unsplash.com/photos/woman-placing-tablet-into-scanner-document-feeder-CHisgnotgwk" },
+  },
+  financialRecords: {
+    src: unsplash("photo-1762427355235-dd22e5cb010c"),
+    alt: "A desk with a calculator, ring binders, a notebook and glasses",
+    credit: { name: "Cht Gsml", url: "https://unsplash.com/photos/desk-with-calculator-binders-notebook-and-glasses--6LEDthF1AI" },
+  },
+  invoices: {
+    src: unsplash("photo-1649209979970-f01d950cc5ed"),
+    alt: "A calculator and pen on paperwork on a wooden desk",
+    credit: { name: "FIN", url: "https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-wooden-table-0rHxkbcvQAE" },
+  },
+  indexing: {
+    src: unsplash("photo-1733878860275-d1692966ccf4"),
+    alt: "A stack of colour-coded file folders",
+    credit: { name: "Dollar Gill", url: "https://unsplash.com/photos/a-stack-of-different-colored-folders-on-a-white-background--2D4tjno5fY" },
+  },
+  itEquipment: {
+    src: unsplash("photo-1648949300454-143ad1f9d6c2"),
+    alt: "A desktop computer, monitor, keyboard and multifunction printer on an office desk",
+    credit: { name: "Qi Li", url: "https://unsplash.com/photos/a-desk-with-a-computer-and-printer-on-it-5Tebpx2JEr4" },
+  },
+  civilWorks: {
+    src: unsplash("photo-1768926968986-a88590ce5025"),
+    alt: "Two workers in hard hats and safety vests tying steel reinforcement on a construction site",
+    credit: { name: "Wasif Ali", url: "https://unsplash.com/photos/construction-workers-in-hard-hats-and-safety-vests-on-site-fBtNXtM4o3k" },
+  },
+  manpower: {
+    src: unsplash("photo-1552879890-3a06dd3a06c2"),
+    alt: "Racks filled with rows of yellow and white safety helmets",
+    credit: { name: "Pop & Zebra", url: "https://unsplash.com/photos/a-rack-filled-with-lots-of-yellow-hard-hats-wp81DxKUd1E" },
+  },
+  /*
+   * Photos on the Data Entry, IT Equipment, Civil Works and Manpower Supply
+   * pages (December 2026). All are free under the Unsplash License: each is
+   * served from images.unsplash.com (paid Unsplash+ photos are not). The
+   * credit link is the image itself; each photo was checked by eye.
+   */
+  deOnlineOffline: {
+    src: unsplash("photo-1486312338219-ce68d2c6f44d"),
+    alt: "Hands typing on a laptop keyboard",
+    credit: { name: "Glenn Carstens-Peters", url: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d" },
+  },
+  deForms: {
+    src: unsplash("photo-1631540702177-d2b28aa09fb0"),
+    alt: "A person filling in a printed form with a pen",
+    credit: { name: "Mika Baumeister", url: "https://images.unsplash.com/photo-1631540702177-d2b28aa09fb0" },
+  },
+  dePdfImage: {
+    src: unsplash("photo-1586282023639-dbd68e65a9fe"),
+    alt: "A printed document on a clipboard beside an open laptop",
+    credit: { name: "Markus Winkler", url: "https://images.unsplash.com/photo-1586282023639-dbd68e65a9fe" },
+  },
+  deHandwritten: {
+    src: unsplash("photo-1517971071642-34a2d3ecc9cd"),
+    alt: "A hand writing notes on paper with a pen",
+    credit: { name: "Hannah Olinger", url: "https://images.unsplash.com/photo-1517971071642-34a2d3ecc9cd" },
+  },
+  deSpreadsheet: {
+    src: unsplash("photo-1762558978967-709b17a00415"),
+    alt: "A person working on a laptop that shows spreadsheet data",
+    credit: { name: "Rodrigo Rodrigues | WOLF Λ R T", url: "https://images.unsplash.com/photo-1762558978967-709b17a00415" },
+  },
+  deDatabase: {
+    src: unsplash("photo-1558494949-ef010cbdcc31"),
+    alt: "Network cables connected to server racks in a data room",
+    credit: { name: "Taylor Vick", url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31" },
+  },
+  deFinancial: {
+    src: unsplash("photo-1772588627373-729b0f47e5bb"),
+    alt: "A person reviewing financial documents with a calculator and laptop",
+    credit: { name: "Kelly Sikkema", url: "https://images.unsplash.com/photo-1772588627373-729b0f47e5bb" },
+  },
+  deCatalogue: {
+    src: unsplash("photo-1587293852726-70cdb56c2866"),
+    alt: "Cardboard boxes of stock stored on warehouse racks",
+    credit: { name: "CHUTTERSNAP", url: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866" },
+  },
+  deSurvey: {
+    src: unsplash("photo-1762340275877-32d64414d8aa"),
+    alt: "An online survey question with answer options on a screen",
+    credit: { name: "Zulfugar Karimov", url: "https://images.unsplash.com/photo-1762340275877-32d64414d8aa" },
+  },
+  deValidation: {
+    src: unsplash("photo-1768055105012-4c53791b2877"),
+    alt: "A hand checking off items on a printed list",
+    credit: { name: "Jakub Żerdzicki", url: "https://images.unsplash.com/photo-1768055105012-4c53791b2877" },
+  },
+  itComputers: {
+    src: unsplash("photo-1705494833979-9377fbdee229"),
+    alt: "An opened laptop showing its motherboard during a repair",
+    credit: { name: "Andrey Matveev", url: "https://images.unsplash.com/photo-1705494833979-9377fbdee229" },
+  },
+  itPrinters: {
+    src: unsplash("photo-1721830834983-f111ad63dbf4"),
+    alt: "A hand pressing the control panel of an office multifunction printer",
+    credit: { name: "Stanislav Staritsyn", url: "https://images.unsplash.com/photo-1721830834983-f111ad63dbf4" },
+  },
+  cwConstruction: {
+    src: unsplash("photo-1508450859948-4e04fabaa4ea"),
+    alt: "A concrete building frame under construction",
+    credit: { name: "Tolu Olubode", url: "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea" },
+  },
+  cwRepairs: {
+    src: unsplash("photo-1768839725085-829e6ac7ac26"),
+    alt: "Hands patching a wall with plaster using trowels",
+    credit: { name: "Sasun Bughdaryan", url: "https://images.unsplash.com/photo-1768839725085-829e6ac7ac26" },
+  },
+  cwRenovation: {
+    src: unsplash("photo-1634586648651-f1fb9ec10d90"),
+    alt: "A room being renovated, with support props and tools",
+    credit: { name: "Stefan Lehner", url: "https://images.unsplash.com/photo-1634586648651-f1fb9ec10d90" },
+  },
+  cwMasonry: {
+    src: unsplash("photo-1704005445445-2747074be8ac"),
+    alt: "A trowel spreading cement mortar on a brick wall",
+    credit: { name: "Gowtham AGM", url: "https://images.unsplash.com/photo-1704005445445-2747074be8ac" },
+  },
+  cwFlooring: {
+    src: unsplash("photo-1731168273756-e02cae42265b"),
+    alt: "A worker cutting a floor tile with an angle grinder",
+    credit: { name: "Renovations Certified", url: "https://images.unsplash.com/photo-1731168273756-e02cae42265b" },
+  },
+  cwPainting: {
+    src: unsplash("photo-1562259949-e8e7689d7828"),
+    alt: "A paint roller applying blue paint to a white wall",
+    credit: { name: "Theme Photos", url: "https://images.unsplash.com/photo-1562259949-e8e7689d7828" },
+  },
+  cwWaterproofing: {
+    src: unsplash("photo-1674485169641-bcb2bf6f1df9"),
+    alt: "A worker spraying a protective coating on a flat roof",
+    credit: { name: "Ömer Haktan Bulut", url: "https://images.unsplash.com/photo-1674485169641-bcb2bf6f1df9" },
+  },
+  cwPlumbing: {
+    src: unsplash("photo-1749532125405-70950966b0e5"),
+    alt: "A plumber repairing pipe fittings in a bathroom",
+    credit: { name: "bhagya laxmi", url: "https://images.unsplash.com/photo-1749532125405-70950966b0e5" },
+  },
+  cwCeilings: {
+    src: unsplash("photo-1746439307632-cba0f8effbed"),
+    alt: "A room with a finished false ceiling and recessed lights",
+    credit: { name: "iKshana Productions", url: "https://images.unsplash.com/photo-1746439307632-cba0f8effbed" },
+  },
+  mpSkilled: {
+    src: unsplash("photo-1455165814004-1126a7199f9b"),
+    alt: "A welder in a protective helmet working on metal",
+    credit: { name: "Rob Lambert", url: "https://images.unsplash.com/photo-1455165814004-1126a7199f9b" },
+  },
+  mpSemiSkilled: {
+    src: unsplash("photo-1589793463357-5fb813435467"),
+    alt: "Workers at an assembly line in a factory",
+    credit: { name: "Remy Gieling", url: "https://images.unsplash.com/photo-1589793463357-5fb813435467" },
+  },
+  mpGeneral: {
+    src: unsplash("photo-1577199001468-44c049e7603f"),
+    alt: "Workers in reflective vests and safety helmets on a site",
+    credit: { name: "Shubham Verma", url: "https://images.unsplash.com/photo-1577199001468-44c049e7603f" },
+  },
+  mpTechnical: {
+    src: unsplash("photo-1615774925655-a0e97fc85c14"),
+    alt: "An electrician in a safety helmet testing an electrical panel",
+    credit: { name: "colsan ltda", url: "https://images.unsplash.com/photo-1615774925655-a0e97fc85c14" },
+  },
+  mpOffice: {
+    src: unsplash("photo-1560264280-88b68371db39"),
+    alt: "People working at desks in an open-plan office",
+    credit: { name: "Arlington Research", url: "https://images.unsplash.com/photo-1560264280-88b68371db39" },
+  },
+  mpBackOffice: {
+    src: unsplash("photo-1531493731235-b5c309dca387"),
+    alt: "A person working at a computer and a laptop at an office desk",
+    credit: { name: "Mimi Thian", url: "https://images.unsplash.com/photo-1531493731235-b5c309dca387" },
+  },
+  mpHousekeeping: {
+    src: unsplash("photo-1580256081112-e49377338b7f"),
+    alt: "A housekeeping trolley and vacuum cleaner in a hotel corridor",
+    credit: { name: "Ashwini Chaudhary (Monty)", url: "https://images.unsplash.com/photo-1580256081112-e49377338b7f" },
+  },
+  whyChoose: {
+    src: unsplash("photo-1454165804606-c3d57bc86b40"),
+    alt: "Two people reviewing paperwork beside a laptop",
+    credit: { name: "Scott Graham", url: "https://unsplash.com/photos/person-holding-pencil-near-laptop-computer-5fNmWej4tAA" },
+  },
+} satisfies Record<string, Photo>;
+
+/* ------------------------------------------------------------------ */
+/* 1. Company and navigation                                           */
+/* ------------------------------------------------------------------ */
+
+export const company = {
+  name: "ASP Information Technologies",
+  shortName: "ASP",
+  tagline: "Innovative Scanning Endless Possibilities",
+  /** Main introduction, also used as the SEO description. */
+  description:
+    "ASP Information Technologies is a professional document scanning company that delivers modern solutions to businesses with inefficient paper-based processes. The company helps organizations keep records secure, improve data accessibility and reduce document storage costs through document scanning and document management services.",
+  /**
+   * Homepage title and description for search engines and link previews,
+   * covering all five service categories (December 2026).
+   */
+  seoTitle: "ASP Information Technologies | Document Scanning, Data Entry, IT Equipment & Business Services",
+  seoDescription:
+    "ASP Infotechs offers document scanning and digitization, data entry, IT equipment sales and services, civil works and manpower supply for businesses. Request a quote today.",
+  /** Production URL, set in Vercel as NEXT_PUBLIC_SITE_URL. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+};
+
+/**
+ * The header navigation, the same on every page. Links to homepage sections
+ * start with "/" so they also work from the service pages. "Our Services" is
+ * the only services link: it opens the overview page, which links to each
+ * category's own page. (The overview lives at /our-services/ because the
+ * server's .htaccess still redirects the old SitePad address /services.)
+ */
+export const navLinks: NavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about-us/" },
+  { label: "Our Services", href: "/our-services/" },
+  { label: "Contact", href: "/#contact" },
+];
+
+/** The highlighted header button: goes to the enquiry form on the homepage. */
+export const quoteLink: NavLink = { label: "Request a Quote", href: "/#enquiry" };
+
+/* ------------------------------------------------------------------ */
+/* 2. Hero                                                             */
+/* ------------------------------------------------------------------ */
+
+export const hero = {
+  heading: "Your Trusted Partner for Business Solutions",
+  description:
+    "From document scanning and digitization to IT equipment, data entry, civil works and manpower supply, ASP Infotechs supports businesses with practical services tailored to their operational needs.",
+  primaryCta: { label: "Explore Our Services", href: "/our-services/" },
+  secondaryCta: { label: "Request a Quote", href: "#enquiry" },
+  /** Heading of the panel beside the hero text listing the five categories. */
+  servicesPanelTitle: "What we offer",
+  /**
+   * Text for the full-screen hero (HeroImmersive.tsx, an alternative layout
+   * under review). The title lines are shown one above the other.
+   */
+  immersive: {
+    titleLines: ["One Company.", "Multiple Solutions.", "Trusted Results."],
+    tagline: "Everything You Need to Move Forward.",
+    summary: "Document digitization, data entry, IT equipment, civil works and manpower supply.",
+    stripLabel: "Our services",
+    scrollLabel: "Scroll",
+    scrollAria: "Scroll to the About section",
+  },
+  /** Dark background photo behind the hero, like the reference design. */
+  image: photos.hero,
+  /** Floating badges on the hero mockup: the three benefits named in the description. */
+  badges: [
+    { label: "Secure data records", icon: ShieldCheck },
+    { label: "Better data accessibility", icon: Search },
+    { label: "Reduce storage costs", icon: Wallet },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+/* 3. About Us                                                         */
+/* ------------------------------------------------------------------ */
+
+export const about = {
+  eyebrow: "About Us",
+  heading: "About ASP Infotechs",
+  /** Short introduction on the homepage and at the top of the About Us page. */
+  paragraphs: [
+    "ASP Infotechs provides business support services across document management, data entry, IT equipment, civil works and manpower supply. We aim to help organisations manage their operational requirements through accessible and practical service solutions.",
+  ],
+  learnMore: { label: "Learn More", href: "/about-us/" },
+  /** Section label and heading on the About Us page, where the banner already says "About ASP Infotechs". */
+  pageEyebrow: "Who We Are",
+  pageHeading: "Our business focus",
+  /**
+   * The company's own description from the client document (document
+   * scanning, its original field), shown on the About Us page only.
+   */
+  profileHeading: "Document scanning and digitization",
+  profile: [
+    company.description,
+    "ASP is a provider of document scanning services, indexing services and document management services. The company supports organizations moving towards a digital environment and paperless office by helping them digitize, organize and manage their documents.",
+  ],
+  /** The honeycomb diagram: ASP in the centre, its service areas around it. */
+  honeycomb: [
+    { label: "Document Scanning", icon: ScanLine },
+    { label: "Data Entry", icon: Keyboard },
+    { label: "IT Equipment", icon: MonitorCog },
+    { label: "Civil Works", icon: HardHat },
+    { label: "Manpower Supply", icon: Users },
+    { label: "Document Management", icon: FolderCog },
+  ],
+};
+
+/** About Us page (interface text and SEO). */
+export const aboutPage = {
+  title: "About Us",
+  metaDescription:
+    "About ASP Infotechs: business support services across document management, data entry, IT equipment, civil works and manpower supply, based in Hosur.",
+};
+
+/* ------------------------------------------------------------------ */
+/* 4. Services: "What we're offering"                                  */
+/* ------------------------------------------------------------------ */
+
+export const servicesSection = {
+  eyebrow: "What We're Offering",
+  heading: "Our Services",
+  intro:
+    "Explore our range of business services designed to support your organisation's document, technology and operational requirements.",
+};
+
+/**
+ * The five main service categories. They appear, in this order, on the
+ * homepage, on the Our Services overview page, in the footer and in the
+ * enquiry form; each card links to the category's own page.
+ *
+ * Wording sources:
+ * - Document Scanning & Digitization: the summary repeats the benefits named
+ *   in the company's own description (secure records, better data
+ *   accessibility, lower storage costs).
+ * - Data Entry: the company's own description.
+ * - IT Equipment: the category and its two offerings as supplied by the
+ *   company (December 2026).
+ * - Civil Works and Manpower Supply: names supplied by the company; the
+ *   summaries were written for the site (December 2026) and NEED COMPANY
+ *   APPROVAL before publication, like the service lists on their pages.
+ */
+export const services: ServiceCategory[] = [
+  {
+    id: "document-scanning",
+    title: "Document Scanning & Digitization Services",
+    breadcrumb: "Document Scanning & Digitization",
+    icon: ScanLine,
+    image: photos.scanning,
+    description:
+      "Convert physical documents into organised digital records through scanning, digitization and document management solutions.",
+    bannerTitle: "Transform Your Paper Documents Into Digital Possibilities.",
+    intro:
+      "ASP Information Technologies provides document scanning, indexing and document management solutions to help businesses move towards a digital environment. Keep your records secure, improve data accessibility and reduce document storage costs.",
+  },
+  {
+    id: "data-entry",
+    title: "Data Entry Services",
+    icon: Keyboard,
+    image: photos.dataEntry,
+    description:
+      "Support business data processing through document entry, spreadsheet preparation, database updates and data validation.",
+    intro:
+      "Data entry services involve transcribing data from images and physical forms into digital format. Choose from the data entry services below.",
+  },
+  {
+    id: "it-equipment",
+    title: "IT Equipment",
+    icon: MonitorCog,
+    image: photos.itEquipment,
+    description: "Desktop, laptop, printer and document scanner sales and services for business and office requirements.",
+    intro:
+      "Sales and services for IT equipment: desktop computers, laptops, printers and document scanners.",
+  },
+  {
+    id: "civil-works",
+    title: "Civil Works",
+    icon: HardHat,
+    image: photos.civilWorks,
+    description: "Civil construction, maintenance, repair and related property improvement services.",
+    intro:
+      "Construction, repair and finishing works for homes, offices and commercial buildings. Choose a service below and send us your requirements.",
+  },
+  {
+    id: "manpower-supply",
+    title: "Manpower Supply",
+    icon: Users,
+    image: photos.manpower,
+    description: "Workforce support for administrative, technical, operational and facility-related requirements.",
+    intro:
+      "Skilled, semi-skilled and general workforce, plus technical, office and facility support staff. Choose a category below and tell us your requirements.",
+  },
+];
+
+/** The address of a category's own page, e.g. /our-services/data-entry/. */
+export const serviceHref = (id: string) => `/our-services/${id}/`;
+
+/** Text for the Our Services overview page (interface text). */
+export const servicesPage = {
+  eyebrow: "What We're Offering",
+  heading: "Our Services",
+  intro: "Choose a service to see what it includes.",
+  metaDescription: `The services offered by ${company.name}: document scanning and digitization, data entry, IT equipment, civil works and manpower supply.`,
+  cardLink: "View Details",
+  backLink: "Back to Our Services",
+  /** The call to action at the foot of the service pages. */
+  cta: {
+    heading: "Interested in our services?",
+    text: "Send us an enquiry and our team will get back to you.",
+    button: "Request a Quote",
+  },
+  /** The enquiry button on each service card of the category pages. */
+  cardEnquiry: "Enquire Now",
+};
+
+/**
+ * Document Scanning & Digitization page: the ten scanning services the site
+ * already offered, each with its photo. Descriptions 1-6 were supplied by the
+ * company; 7-10 were written for the site and approved by the client.
+ */
+export const documentScanningServices: Service[] = [
+  {
+    id: "business-documents",
+    title: "Business Document Scanning",
+    icon: FileText,
+    image: photos.businessDocuments,
+    description:
+      "Reduce your reliance on paper, access your files more efficiently, and reduce costs associated with record management.",
+  },
+  {
+    id: "large-format",
+    title: "Large Format Document Scanning",
+    icon: Map,
+    image: photos.largeFormat,
+    description:
+      "Create accurate digital reproductions of oversized maps, schematics and blueprints, and easily share them with your entire team.",
+  },
+  {
+    id: "medical-records",
+    title: "Medical Records Scanning",
+    icon: HeartPulse,
+    image: photos.medical,
+    description:
+      "Maintain regulatory compliance and provide faster access to patient records through digitization.",
+  },
+  {
+    id: "human-resources",
+    title: "Human Resources Scanning",
+    icon: Users,
+    image: photos.humanResources,
+    description:
+      "Reduce stockpiles of confidential employee information while meeting your legal data retention requirements.",
+  },
+  {
+    id: "legal-documents",
+    title: "Legal Document Scanning",
+    icon: Scale,
+    image: photos.legal,
+    description:
+      "Enjoy enhanced security, an improved workflow and easier access to confidential client information and records.",
+  },
+  {
+    id: "dms",
+    title: "Document Management System (DMS)",
+    icon: FolderCog,
+    image: photos.documentManagement,
+    description:
+      "A Document Management System enables organizations to store, manage and retrieve organizational content.",
+    list: {
+      label: "It supports:",
+      items: [
+        "Content capture",
+        "Business process management",
+        "Long-term archival",
+        "Document and folder searches",
+        "Search by date and index",
+        "Full-text searches on images and electronic documents",
+        "Record retention, storage and retrieval policies",
+      ],
+    },
+  },
+  {
+    id: "onsite-scanning",
+    title: "Onsite Scanning Services",
+    icon: Building,
+    image: photos.onsiteScanning,
+    description:
+      "Get your documents scanned at your own premises, so confidential records stay on site while they are digitized.",
+  },
+  {
+    id: "financial-records",
+    title: "Financial Records Scanning",
+    icon: Landmark,
+    image: photos.financialRecords,
+    description:
+      "Convert ledgers, statements and account records into secure digital files that are easy to search, share and retain.",
+  },
+  {
+    id: "invoice-scanning",
+    title: "Invoice Scanning",
+    icon: ReceiptText,
+    image: photos.invoices,
+    description:
+      "Digitize supplier invoices and bills so they can be found, checked and processed quickly instead of being filed on paper.",
+  },
+  {
+    id: "indexing",
+    title: "Indexing Services",
+    icon: Tags,
+    image: photos.indexing,
+    description:
+      "Tag each scanned document with the right index fields, so files can be retrieved quickly by name, date, number or category.",
+  },
+];
+
+/*
+ * The four service pages below (Data Entry, IT Equipment, Civil Works,
+ * Manpower Supply) list PROPOSED services. The headings were supplied as
+ * proposals and the descriptions were written for the site in December 2026
+ * from standard industry terms; they make no claims about licences,
+ * registrations, brands, warranties, staff numbers or past projects.
+ * EVERY ITEM IN THESE FOUR LISTS NEEDS COMPANY APPROVAL BEFORE PUBLICATION.
+ */
+
+/** Data Entry Services page (proposed, needs company approval). */
+export const dataEntryServices: Service[] = [
+  {
+    id: "online-offline-data-entry",
+    title: "Online and Offline Data Entry",
+    icon: Keyboard,
+    image: photos.deOnlineOffline,
+    description:
+      "Data entered directly into online systems and web forms, or captured offline into files and spreadsheets, to suit the way you work.",
+  },
+  {
+    id: "document-form-data-entry",
+    title: "Document and Form Data Entry",
+    icon: ClipboardList,
+    image: photos.deForms,
+    description:
+      "Information from application forms, registers and business documents typed into structured digital records.",
+  },
+  {
+    id: "pdf-image-data-entry",
+    title: "PDF and Image Data Entry",
+    icon: FileImage,
+    image: photos.dePdfImage,
+    description:
+      "Text and figures from PDFs, scanned pages and images entered into editable formats that are easy to search and reuse.",
+  },
+  {
+    id: "handwritten-data-entry",
+    title: "Handwritten Data Entry",
+    icon: PenLine,
+    image: photos.deHandwritten,
+    description: "Handwritten forms, notes and registers converted into typed, searchable digital data.",
+  },
+  {
+    id: "spreadsheet-data-entry",
+    title: "Excel and Spreadsheet Data Entry",
+    icon: Sheet,
+    image: photos.deSpreadsheet,
+    description:
+      "Data entered, organized and formatted in Excel or other spreadsheets, ready for sorting, filtering and reporting.",
+  },
+  {
+    id: "database-creation-updating",
+    title: "Database Creation and Updating",
+    icon: Database,
+    image: photos.deDatabase,
+    description:
+      "New databases built from your existing records, and current databases kept up to date with new and corrected entries.",
+  },
+  {
+    id: "invoice-financial-data-entry",
+    title: "Invoice and Financial Data Entry",
+    icon: ReceiptText,
+    image: photos.deFinancial,
+    description:
+      "Details from invoices, bills, receipts and other financial documents entered for your accounts and records.",
+  },
+  {
+    id: "product-catalogue-data-entry",
+    title: "Product Catalogue Data Entry",
+    icon: Package,
+    image: photos.deCatalogue,
+    description:
+      "Product names, codes, descriptions, prices and specifications entered into catalogues and product lists.",
+  },
+  {
+    id: "survey-questionnaire-data-entry",
+    title: "Survey and Questionnaire Data Entry",
+    icon: ListChecks,
+    image: photos.deSurvey,
+    description:
+      "Responses from paper and online surveys and questionnaires compiled into data that is ready for analysis.",
+  },
+  {
+    id: "data-cleaning-validation",
+    title: "Data Cleaning and Validation",
+    icon: SearchCheck,
+    image: photos.deValidation,
+    description:
+      "Records checked for duplicates, missing values and inconsistencies, then corrected so your data stays reliable.",
+  },
+];
+
+/** IT Equipment page: the two agreed offerings (descriptions need company approval). */
+export const itEquipmentServices: Service[] = [
+  {
+    id: "desktop-laptop",
+    title: "Desktop & Laptop Sales and Services",
+    icon: Laptop,
+    image: photos.itComputers,
+    description:
+      "Supply of desktop computers and laptops for homes and offices, with installation and setup, troubleshooting, repair and routine maintenance.",
+  },
+  {
+    id: "printer-document-scanner",
+    title: "Printer & Document Scanner Sales and Services",
+    icon: Printer,
+    image: photos.itPrinters,
+    description:
+      "Supply of printers and document scanners, with installation, connection to your computers, troubleshooting, repair and routine maintenance.",
+  },
+];
+
+/** Civil Works page (proposed, needs company approval). */
+export const civilWorksServices: Service[] = [
+  {
+    id: "building-construction",
+    title: "Building Construction and General Civil Works",
+    icon: Building2,
+    image: photos.cwConstruction,
+    description:
+      "Construction of residential and commercial buildings and general civil works, from foundations and RCC framework to brickwork and finishing.",
+  },
+  {
+    id: "building-repairs-maintenance",
+    title: "Building Repairs and Maintenance",
+    icon: Wrench,
+    image: photos.cwRepairs,
+    description:
+      "Repair of cracks, damaged plaster and worn surfaces, and planned maintenance to keep buildings safe and in good condition.",
+  },
+  {
+    id: "renovation-remodelling",
+    title: "Renovation and Remodelling",
+    icon: Hammer,
+    image: photos.cwRenovation,
+    description:
+      "Upgrading homes, offices and shops, including layout changes and the renovation of kitchens, bathrooms and work areas.",
+  },
+  {
+    id: "plastering-masonry",
+    title: "Plastering and Masonry",
+    icon: BrickWall,
+    image: photos.cwMasonry,
+    description:
+      "Brick and block masonry with internal and external cement plastering, for strong, even wall surfaces.",
+  },
+  {
+    id: "flooring-tile-work",
+    title: "Flooring and Tile Work",
+    icon: LayoutGrid,
+    image: photos.cwFlooring,
+    description:
+      "Laying of vitrified, ceramic and granite flooring, and wall tiling for kitchens, bathrooms and other areas.",
+  },
+  {
+    id: "painting-finishing",
+    title: "Painting and Finishing",
+    icon: PaintRoller,
+    image: photos.cwPainting,
+    description:
+      "Interior and exterior painting, including surface preparation with putty and primer, for a clean, even finish.",
+  },
+  {
+    id: "waterproofing-leakage-repairs",
+    title: "Waterproofing and Leakage Repairs",
+    icon: Droplets,
+    image: photos.cwWaterproofing,
+    description:
+      "Waterproofing of terraces, roofs, bathrooms and water tanks, and repair of dampness, seepage and leaks.",
+  },
+  {
+    id: "plumbing-sanitary-works",
+    title: "Plumbing and Sanitary Works",
+    icon: ShowerHead,
+    image: photos.cwPlumbing,
+    description:
+      "Installation and repair of water supply and drainage lines, sanitary fittings, taps and bathroom fixtures.",
+  },
+  {
+    id: "partitions-false-ceilings",
+    title: "Interior Partitions and False Ceilings",
+    icon: PanelsTopLeft,
+    image: photos.cwCeilings,
+    description:
+      "Gypsum and POP false ceilings, and drywall or glass partitions to divide and finish interior spaces.",
+  },
+];
+
+/**
+ * Manpower Supply page (proposed, needs company approval). Security staff
+ * are deliberately not listed: offering them needs the company to confirm
+ * that it holds the required authorisations.
+ */
+export const manpowerServices: Service[] = [
+  {
+    id: "skilled-manpower",
+    title: "Skilled Manpower",
+    icon: Zap,
+    image: photos.mpSkilled,
+    description:
+      "Trained tradespeople such as electricians, welders, fitters, plumbers and masons for work that needs specific skills.",
+  },
+  {
+    id: "semi-skilled-manpower",
+    title: "Semi-Skilled Manpower",
+    icon: Factory,
+    image: photos.mpSemiSkilled,
+    description:
+      "Workers with basic training, such as machine operators and assistants to tradespeople, for production and site work.",
+  },
+  {
+    id: "unskilled-general-workforce",
+    title: "Unskilled and General Workforce",
+    icon: PackageOpen,
+    image: photos.mpGeneral,
+    description:
+      "General labour for loading and unloading, material handling and other manual work at sites, factories and warehouses.",
+  },
+  {
+    id: "technical-maintenance-staff",
+    title: "Technical and Maintenance Staff",
+    icon: Settings,
+    image: photos.mpTechnical,
+    description:
+      "Technicians and maintenance staff to support the upkeep of equipment, electrical systems and facilities.",
+  },
+  {
+    id: "office-administrative-staff",
+    title: "Office and Administrative Staff",
+    icon: Briefcase,
+    image: photos.mpOffice,
+    description: "Office assistants, receptionists and administrative staff to support day-to-day office work.",
+  },
+  {
+    id: "data-entry-back-office-staff",
+    title: "Data Entry and Back-Office Staff",
+    icon: Monitor,
+    image: photos.mpBackOffice,
+    description: "Data entry operators and back-office staff for record keeping, documentation and other support tasks.",
+  },
+  {
+    id: "housekeeping-facility-staff",
+    title: "Housekeeping and Facility Support Staff",
+    icon: SprayCan,
+    image: photos.mpHousekeeping,
+    description:
+      "Housekeeping and facility support staff to keep offices, buildings and common areas clean and well maintained.",
+  },
+];
+
+
+/** Every service name, used for the footer and the form's "Service Required" list. */
+export const allServiceNames: string[] = services.map((service) => service.title);
+
+/* ------------------------------------------------------------------ */
+/* 5. Why choose ASP                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Why Choose Us (December 2026): four general themes, with plain
+ * descriptions and no claims about results, support hours, rankings or
+ * certifications.
+ */
+export const whyChoose = {
+  eyebrow: "Why Choose Us",
+  heading: "Why Choose ASP Infotechs?",
+  /** Background photo behind the cards, darkened like the reference design. */
+  image: photos.whyChoose,
+  reasons: [
+    {
+      title: "Multiple Business Service Categories",
+      icon: Layers,
+      description: "Document scanning, data entry, IT equipment, civil works and manpower supply from one point of contact.",
+    },
+    {
+      title: "Practical Service Solutions",
+      icon: Compass,
+      description: "Services planned around your actual requirements and the scope of work you need.",
+    },
+    {
+      title: "Support for Business Requirements",
+      icon: Handshake,
+      description: "Help with the document, technology, property and workforce needs of your organisation.",
+    },
+    {
+      title: "Enquiry-Based Customer Assistance",
+      icon: MessageSquare,
+      description: "Tell us what you need through the enquiry form or by phone, and our team will get back to you.",
+    },
+  ] satisfies Feature[],
+};
+
+/** How We Support Your Requirements: a short, customer-focused outline (not the old process section). */
+export const approach = {
+  eyebrow: "Our Approach",
+  heading: "How We Support Your Requirements",
+  steps: [
+    { title: "Understand Your Requirements", icon: ClipboardPen, description: "Share your needs through the enquiry form or a phone call." },
+    { title: "Discuss the Suitable Service", icon: MessageSquare, description: "We talk through which of our services fits your requirement." },
+    { title: "Share a Service Proposal", icon: FileSignature, description: "You receive a proposal that sets out the scope of the work." },
+    { title: "Coordinate the Next Steps", icon: ArrowRightLeft, description: "Once you agree, we coordinate the next steps with you." },
+  ] satisfies Feature[],
+};
+
+/** The call-to-action band on the homepage. */
+export const homeCta = {
+  heading: "Looking for the Right Business Service?",
+  text: "Tell us what your organisation needs. Our team can discuss the relevant services and help you with your enquiry.",
+  button: "Request a Quote",
+};
+
+/* ------------------------------------------------------------------ */
+/* 6. Document scanning process: all 11 stages, in this exact order     */
+/* ------------------------------------------------------------------ */
+
+export const processSection = {
+  eyebrow: "Our Process",
+  heading: "Our document scanning process",
+  /** Photo beside the process introduction: documents being scanned. */
+  image: photos.scanning,
+};
+
+export const processSteps: ProcessStep[] = [
+  {
+    number: "01",
+    title: "Collection of Documents",
+    icon: Truck,
+    description:
+      "Documents are collected for scanning using the company's transport and staff. Collection is generally done using existing archive boxes or boxes provided for the project. Each box is labelled with a unique job and box number. Labels are kept anonymous for security purposes.",
+  },
+  {
+    number: "02",
+    title: "Data Preparation and Barcode Generation",
+    icon: ScanBarcode,
+    description:
+      "Clients may provide a list of files from their document management system. ASP can use this data to generate a barcode for each file. Each barcode is attached to its corresponding file, making it traceable. Each file becomes a unique record in the database. This data is later used for the 100% File Present Verification Process.",
+  },
+  {
+    number: "03",
+    title: "Document Preparation",
+    icon: FileStack,
+    description:
+      "Before scanning, staples, paper clips and bindings are removed. Pages are straightened, aligned, rotated and grouped into batches ready for scanning. Barcode insertion may also take place during this stage.",
+  },
+  {
+    number: "04",
+    title: "Scanning of Documents",
+    icon: ScanLine,
+    description:
+      "Documents are scanned using document scanners, including Kodak and Fujitsu equipment. Operators monitor the scanning process to check image quality and handle paper jams or multiple feeds.",
+  },
+  {
+    number: "05",
+    title: "Barcode Separation",
+    icon: Barcode,
+    description:
+      "The scanning software searches for barcodes. When it identifies a valid barcode, it separates the scanned file and names it using the barcode number, which is generally the unique record ID in the database.",
+  },
+  {
+    number: "06",
+    title: "Indexing of Scanned Documents",
+    icon: Tags,
+    description:
+      "The barcode is linked back to the database to identify the corresponding file. Where client data has not been provided in advance, indexing can be performed using information from the scanned document.",
+  },
+  {
+    number: "07",
+    title: "Quality Control",
+    icon: ClipboardCheck,
+    description:
+      "Operators monitor the images during scanning. Random statistical quality checks are also carried out on document batches. If a batch fails quality checks, it can be rescanned.",
+  },
+  {
+    number: "08",
+    title: "100% File Present Verification Process",
+    icon: ListChecks,
+    description:
+      "Queries are run on the scanned files and compared with the original index information. Any discrepancies are investigated and reported.",
+  },
+  {
+    number: "09",
+    title: "OCR: Optical Character Recognition Process",
+    icon: ScanText,
+    description:
+      "OCR processes scanned documents to create searchable PDF files or separate text files. This allows text to be searched or extracted and used in a document management system.",
+  },
+  {
+    number: "10",
+    title: "Output to Specified Specification",
+    icon: FileOutput,
+    description:
+      "Each project may have different output requirements. Documents can be returned in a Windows folder structure, with a separate index file such as CSV or Excel. Supported file formats include TIFF, PDF and PDF/A. File naming and index formats are prepared according to client specifications.",
+  },
+  {
+    number: "11",
+    title: "Data Uploading",
+    icon: CloudUpload,
+    description:
+      "Scanned images can be delivered on a hard drive or uploaded to a cloud-hosted system or the client's own database or electronic document management system. The document management system also allows documents to be scanned directly into the system from a client's site or office. Digital files may be returned through a password-protected disk, hard drive or securely hosted online.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* 7. Industries and document types                                    */
+/* ------------------------------------------------------------------ */
+
+/** Service categories based on the service descriptions, not client partnerships. */
+export const industriesSection = {
+  eyebrow: "Industries We Serve",
+  heading: "Industries and document types",
+};
+
+export const industries: Feature[] = [
+  { title: "Healthcare", icon: HeartPulse, description: "Medical records and patient documents." },
+  { title: "Legal", icon: Scale, description: "Confidential legal documents and client records." },
+  { title: "Human Resources", icon: Users, description: "Employee information and records." },
+  { title: "Finance", icon: Landmark, description: "Financial records and invoices." },
+  {
+    title: "Business and Corporate",
+    icon: Briefcase,
+    description: "General business documents and organizational records.",
+  },
+  {
+    title: "Engineering and Technical",
+    icon: DraftingCompass,
+    description: "Large-format maps, schematics and blueprints.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* 8. Document management capabilities: what the DMS supports          */
+/* ------------------------------------------------------------------ */
+
+export const dmsCapabilities = {
+  eyebrow: "Document Management",
+  heading: "Document management capabilities",
+  intro: "A Document Management System enables organizations to store, manage and retrieve organizational content.",
+  items: [
+    { title: "Content capture", icon: ScanLine },
+    { title: "Business process management", icon: Workflow },
+    { title: "Long-term archival", icon: Archive },
+    { title: "Document and folder searches", icon: FolderTree },
+    { title: "Search by date and index", icon: CalendarSearch },
+    { title: "Full-text searches on images and electronic documents", icon: FileSearch },
+    { title: "Record retention, storage and retrieval policies", icon: Database },
+  ] satisfies Feature[],
+};
+
+/* ------------------------------------------------------------------ */
+/* Customer reviews (Document Scanning page)                          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Customer reviews on the Document Scanning & Digitization page.
+ *
+ * Source: the company's Google Business profile, "ASP Information
+ * Technologies - Document scanning services" (Hosur). Checked by hand on
+ * 18 December 2026: rated 5.0 from 32 reviews. These figures are typed in
+ * here, NOT live: re-check the listing and update `rating`, `reviewCount`
+ * and `checked` before each deployment, or remove the count if it changes.
+ *
+ * Quotes are copied word for word from Google reviews on that listing (text
+ * only; reviewer names and dates are deliberately not shown). Do not edit
+ * their wording and do not add quotes that are not on the listing.
+ */
+export const customerReviews = {
+  heading: "What Our Customers Say",
+  text: "Our customers' feedback reflects their experience with our document scanning services.",
+  rating: "5.0",
+  reviewCount: 32,
+  checked: "December 2026",
+  sourceLabel: "Google review",
+  link: {
+    label: "Read all reviews on Google",
+    href: "https://share.google/bEbHgFouVU4V53A7N",
+  },
+  quotes: [
+    "Good response and quick service too good job",
+    "Good & Quick Response & Perfect scanning.",
+    "One of the best document scanning company.",
+    "Good, Particularly QC Process.",
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+/* 9. Contact                                                          */
+/* ------------------------------------------------------------------ */
+
+/** Contact details as supplied. No email address: the client must confirm one first. */
+export const contact: ContactDetails = {
+  company: "ASP Information Technologies",
+  address: ["5/510, 1st Main Road, Annamalai Nagar,", "Hosur, Krishnagiri - 635 126"],
+  phone: "+91-9513332366",
+  phoneHref: "+919513332366",
+};
+
+/**
+ * WhatsApp click-to-chat (floating button on every page).
+ * The number was confirmed by the company (December 2026): the same as the
+ * phone number, in international format with no "+", spaces or punctuation.
+ * Each message only pre-fills the chat; the visitor still presses Send.
+ */
+export const whatsapp = {
+  number: "919513332366",
+  tooltip: "Chat with us",
+  ariaLabel: "Chat with ASP Infotechs on WhatsApp (opens in a new tab)",
+  /** Message for the homepage and any page without its own. */
+  defaultMessage: "Hello ASP Infotechs, I would like to know more about your business services.",
+  /** Messages for the service pages, keyed by service id (the page's URL slug). */
+  serviceMessages: {
+    "document-scanning": "Hello ASP Infotechs, I am interested in your Document Scanning and Digitization Services.",
+    "data-entry": "Hello ASP Infotechs, I would like to enquire about your Data Entry Services.",
+    "it-equipment":
+      "Hello ASP Infotechs, I am interested in Desktop, Laptop, Printer and Document Scanner sales and services.",
+    "civil-works": "Hello ASP Infotechs, I would like to enquire about your Civil Works services.",
+    "manpower-supply": "Hello ASP Infotechs, I would like to know more about your Manpower Supply services.",
+  } as Record<string, string>,
+};
+
+/** Official click-to-chat link (works with WhatsApp Web on desktops and the app on phones). */
+export function whatsappHref(message: string = whatsapp.defaultMessage) {
+  return `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+
+export const contactSection = {
+  eyebrow: "Contact Us",
+  heading: "Get in touch",
+  formHeading: "Send an enquiry",
+  /** Button in the contact panel that jumps to the enquiry form. */
+  quoteButton: "Request a Quote",
+  /** Labels for the contact panel (interface text, not company claims). */
+  callLabel: "Call Now",
+  phoneLabel: "Phone",
+  addressLabel: "Address",
+  directionsLabel: "Get directions",
+  /** Read out by screen readers after the directions link. */
+  newTabNote: "(opens Google Maps in a new tab)",
+  /** Opens the supplied address in Google Maps. */
+  directionsHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${contact.company}, ${contact.address.join(" ")}`,
+  )}`,
+};
+
+/** Contact form text, as supplied. */
+export const enquiryForm = {
+  fields: {
+    name: "Full Name",
+    email: "Email Address",
+    phone: "Phone Number",
+    service: "Service Required",
+    message: "Message",
+  },
+  submitLabel: "Submit Enquiry",
+  sendingLabel: "Sending…",
+  servicePlaceholder: "Select a service",
+  optionalLabel: "(optional)",
+  /** Shown only after the enquiry has actually been delivered. */
+  successMessage: "Thank you for contacting ASP Information Technologies. Your enquiry has been received.",
+  /**
+   * Shown after a valid submit while no delivery service is connected
+   * (NEXT_PUBLIC_WEB3FORMS_KEY is not set), so the form never claims an
+   * enquiry was received when it was not.
+   */
+  notConnectedMessage: `Online enquiries are not connected yet, so this message has not been sent. Please call us on ${contact.phone}.`,
+  /** Shown when a connected delivery service fails. */
+  errorMessage: `Sorry, your enquiry could not be sent. Please try again or call us on ${contact.phone}.`,
+  /** Validation messages for each field. */
+  errors: {
+    name: "Please enter your full name.",
+    emailMissing: "Please enter your email address.",
+    emailInvalid: "Please enter a valid email address.",
+    phoneInvalid: "Please enter a valid phone number (digits, spaces, + and - only).",
+    service: "Please select the service you need.",
+    message: "Please enter a message of at least 10 characters.",
+  },
+  /** Subject line of the enquiry emails; the chosen service is added after it. */
+  emailSubject: "New website enquiry",
+  /** Sender name shown in the enquiry emails. */
+  emailFromName: "ASP Information Technologies website",
+  /**
+   * Web3Forms access key (https://web3forms.com). Enquiries are emailed to
+   * the address the key was created with, so no email address is stored in
+   * this code. Web3Forms states the key is safe to be public. Set it in
+   * .env.local and on Vercel as NEXT_PUBLIC_WEB3FORMS_KEY.
+   */
+  accessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "",
+};
+
+/* ------------------------------------------------------------------ */
+/* 10. Footer                                                          */
+/* ------------------------------------------------------------------ */
+
+export const footer = {
+  intro:
+    "ASP Infotechs provides business support services across document management, data entry, IT equipment, civil works and manpower supply.",
+  // A fixed year: the site is exported as static files, so a year worked out
+  // at build time would only change when the site is rebuilt. Update it each January.
+  copyright: "© 2026 ASP Information Technologies. All rights reserved.",
+  columns: { navigation: "Navigation", services: "Services", contact: "Contact" },
+  backToTop: "Back to top",
+};
+
+/* ------------------------------------------------------------------ */
+/* 11. Interface labels (not company information)                       */
+/* ------------------------------------------------------------------ */
+
+/** Small labels used by the layout, mostly read out by screen readers. */
+export const ui = {
+  skipLink: "Skip to content",
+  mainNavLabel: "Main",
+  homeLinkLabel: `${company.name}, home`,
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  /** Alternative text of the logo image (src/assets/brand/asp-logo.png). */
+  logo: { alt: company.name },
+};

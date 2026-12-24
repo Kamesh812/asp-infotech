@@ -1,0 +1,36 @@
+import { documentScanningPage } from "@/lib/content";
+import { revealDelay } from "@/lib/utils";
+import { Container } from "@/components/ui/Container";
+import { DarkGlow } from "@/components/ui/DarkGlow";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+
+/**
+ * "Why Digitize Your Documents?": four benefit cards on the dark brand
+ * background (like Why Choose Us). Cards slide up one after another and lift
+ * slightly on hover. The wording makes no promises about savings,
+ * compliance or security.
+ */
+export function DigitizeBenefits() {
+  const b = documentScanningPage.benefits;
+  return (
+    <section aria-labelledby="digitize-benefits-title" className="relative isolate overflow-hidden bg-night py-20 text-white md:py-28">
+      <DarkGlow position="bottom-left" grid />
+      <Container>
+        <SectionHeading id="digitize-benefits-title" heading={b.heading} tone="light" />
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {b.items.map((item, index) => (
+            <li key={item.title} data-reveal="soft" style={revealDelay(100 + index * 100)} className="grid">
+              <div className="group flex h-full flex-col rounded-xl bg-white/[0.05] p-6 ring-1 ring-white/10 transition-[translate,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:bg-white/[0.08] hover:shadow-[0_24px_44px_-24px_rgb(0_168_232/0.55)] hover:ring-brand/40">
+                <span className="grid size-12 place-items-center rounded-lg bg-brand-strong text-white transition-colors duration-300 group-hover:bg-brand">
+                  <item.icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-[19px] leading-snug font-bold">{item.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-mist">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}

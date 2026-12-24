@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // (public_html). The hosting has no Node.js, and this site needs no server:
   // the enquiry form sends straight from the browser to Web3Forms.
   output: "export",
+  // Each page is written as a folder with an index.html (our-services/index.html,
+  // our-services/data-entry/index.html, ...), which the Apache server serves for
+  // /our-services/ without any extra rewrite rules in .htaccess.
+  trailingSlash: true,
   images: {
     // No server to resize images in a static export, so a custom loader
     // gives next/image each size: Unsplash resizes its own photos.

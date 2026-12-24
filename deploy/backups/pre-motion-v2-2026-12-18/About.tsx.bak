@@ -1,0 +1,178 @@
+import { about, company } from "@/lib/content";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Honeycomb } from "@/components/ui/Honeycomb";
+import { LogoImage } from "@/components/ui/Logo";
+import { revealDelay } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Item, ParallaxLayer, SpringHover, Stagger } from "@/components/motion/Motion";
+
+/** Small decorative dots and rings around the frame, like the reference's circuit pattern. */
+function Decorations() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden lg:block">
+      {/* Faint dot grid on each side */}
+      <div className="absolute top-1/2 left-0 h-72 w-56 -translate-y-1/4 bg-[radial-gradient(circle,rgb(16_20_24/0.12)_1.5px,transparent_1.6px)] bg-[length:28px_28px]" />
+      <div className="absolute top-1/2 right-0 h-72 w-56 -translate-y-1/4 bg-[radial-gradient(circle,rgb(16_20_24/0.12)_1.5px,transparent_1.6px)] bg-[length:28px_28px]" />
+      {/* Ringed dots */}
+      <span className="absolute top-[62%] left-[6%] size-4 rounded-full border-2 border-ink/15" />
+      <span className="absolute top-[78%] left-[9%] size-3 rounded-full bg-ink/10" />
+      <span className="absolute top-[64%] right-[7%] size-4 rounded-full border-2 border-ink/15" />
+      <span className="absolute top-[80%] right-[5%] size-3 rounded-full bg-ink/10" />
+    </div>
+  );
+}
+
+/**
+ * About ASP Infotechs, laid out like the reference: a centred heading and
+ * introduction, then a browser-window frame holding the honeycomb of ASP's
+ * service areas. A yellow circle with a dashed orbit sits behind the frame.
+ *
+ * On the homepage it ends with a Learn More button to the About Us page.
+ * On the About Us page (`page`) it adds the company's own profile text instead.
+ */
+export function About({ page = false }: { page?: boolean }) {
+  if (!page) return <AboutHome />;
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className={`relative isolate -mt-px overflow-x-clip bg-white pb-20 md:pb-28 ${page ? "pt-16 md:pt-24" : "pt-16 md:pt-20"}`}
+    >
+      <Decorations />
+      <Container>
+        <SectionHeading
+          id="about-title"
+          eyebrow={page ? about.pageEyebrow : undefined}
+          heading={page ? about.pageHeading : about.heading}
+        />
+
+        <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-[17px] leading-relaxed text-ink-soft">
+          {about.paragraphs.map((paragraph, index) => (
+            <p key={index} data-reveal style={revealDelay(100 + index * 100)}>
+              {paragraph}
+            </p>
+          ))}
+        </div>
+
+        {page ? (
+          <div className="mx-auto mt-12 max-w-3xl rounded-xl bg-surface p-6 ring-1 ring-line md:p-8">
+            <h3 data-reveal className="text-[19px] font-bold text-ink md:text-[22px]">
+              {about.profileHeading}
+            </h3>
+            <div className="mt-3 space-y-3 text-[16px] leading-relaxed text-ink-soft">
+              {about.profile.map((paragraph, index) => (
+                <p key={index} data-reveal style={revealDelay(80 + index * 80)}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div data-reveal style={revealDelay(200)} className="mt-8 text-center">
+            <ButtonLink variant="outline" href={about.learnMore.href} icon={<ArrowRight size={18} />}>
+              {about.learnMore.label}
+            </ButtonLink>
+          </div>
+        )}
+
+        {/* Browser-window frame */}
+        <div
+          data-reveal={page ? "" : "zoom"}
+          className={`relative mx-auto mt-14 max-w-[860px] md:mt-16 ${page ? "" : "group/frame"}`}
+        >
+          {/* Yellow circle with a dashed orbit, behind the top-right corner */}
+          <div aria-hidden="true" className="absolute -top-14 -right-12 -z-10 hidden md:block">
+            <span className={`absolute -inset-10 rounded-full border border-dashed border-sun/70 ${page ? "" : "animate-turn"}`} />
+            <span className="block size-28 rounded-full bg-sun/45" />
+            <span className="absolute -top-8 right-6 size-3 rounded-full bg-sun" />
+          </div>
+
+          <div className="overflow-hidden rounded-xl bg-white shadow-[0_30px_70px_-30px_rgb(16_20_24/0.35)] ring-1 ring-line transition-[translate,box-shadow] duration-300 ease-out group-hover/frame:-translate-y-1 group-hover/frame:shadow-[0_40px_80px_-30px_rgb(0_119_200/0.35)]">
+            <div className="flex h-9 items-center gap-1.5 bg-night-raised px-5">
+              {[0, 1, 2].map((dot) => (
+                <span key={dot} aria-hidden="true" className="size-1.5 rounded-full bg-white" />
+              ))}
+              <span className="sr-only">{company.name} service areas</span>
+            </div>
+            <div className="px-6 py-10 md:px-16 md:py-14">
+              <Honeycomb center={<LogoImage sizes="90px" className="h-auto w-[56%]" />} cells={about.honeycomb} />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** The browser-window frame with the honeycomb (shared by both versions). */
+function Frame() {
+  return (
+    <div className="overflow-hidden rounded-xl bg-white shadow-[0_30px_70px_-30px_rgb(16_20_24/0.35)] ring-1 ring-line transition-shadow duration-300 ease-out group-hover/frame:shadow-[0_40px_80px_-30px_rgb(0_119_200/0.35)]">
+      <div className="flex h-9 items-center gap-1.5 bg-night-raised px-5">
+        {[0, 1, 2].map((dot) => (
+          <span key={dot} aria-hidden="true" className="size-1.5 rounded-full bg-white" />
+        ))}
+        <span className="sr-only">{company.name} service areas</span>
+      </div>
+      <div className="px-6 py-10 md:px-16 md:py-14">
+        <Honeycomb center={<LogoImage sizes="90px" className="h-auto w-[56%]" />} cells={about.honeycomb} />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Homepage version, animated with Motion: the heading, introduction and
+ * Learn More button reveal one after another; the frame opens out of a
+ * rounded clipping mask and then drifts slightly against the scroll
+ * (parallax), lifting on hover; the yellow circle and its dashed orbit move
+ * at their own pace, and the side decorations drift more slowly than the
+ * page. The honeycomb cells still pop in once the frame is visible.
+ */
+function AboutHome() {
+  return (
+    <section id="about" aria-labelledby="about-title" className="relative isolate -mt-px overflow-x-clip bg-white pt-16 pb-20 md:pt-20 md:pb-28">
+      <ParallaxLayer scroll={40} className="pointer-events-none absolute inset-0 -z-10">
+        <Decorations />
+      </ParallaxLayer>
+      <Container>
+        <Stagger stagger={0.12}>
+          <Item>
+            <SectionHeading id="about-title" heading={about.heading} />
+          </Item>
+          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-[17px] leading-relaxed text-ink-soft">
+            {about.paragraphs.map((paragraph, index) => (
+              <Item as="p" key={index}>
+                {paragraph}
+              </Item>
+            ))}
+          </div>
+          <Item className="mt-8 flex justify-center">
+            <SpringHover>
+              <ButtonLink variant="outline" href={about.learnMore.href} icon={<ArrowRight size={18} />}>
+                {about.learnMore.label}
+              </ButtonLink>
+            </SpringHover>
+          </Item>
+        </Stagger>
+
+        <div className="relative mx-auto mt-14 max-w-[860px] md:mt-16">
+          {/* Yellow circle with a dashed orbit, behind the top-right corner, on its own parallax layer */}
+          <ParallaxLayer scroll={-36} className="absolute -top-14 -right-12 -z-10 hidden md:block">
+            <span className="absolute -inset-10 animate-turn rounded-full border border-dashed border-sun/70" />
+            <span className="block size-28 rounded-full bg-sun/45" />
+            <span className="absolute -top-8 right-6 size-3 rounded-full bg-sun" />
+          </ParallaxLayer>
+
+          <ParallaxLayer scroll={18} decorative={false}>
+            <Item self variant="mask" hover={-6} className="group/frame">
+              <Frame />
+            </Item>
+          </ParallaxLayer>
+        </div>
+      </Container>
+    </section>
+  );
+}

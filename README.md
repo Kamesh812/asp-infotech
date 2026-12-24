@@ -4,17 +4,21 @@ A one-page business website for **ASP Information Technologies**, a document sca
 
 **Tagline:** Innovative Scanning Endless Possibilities
 
-- **Live site:** https://aspinfotechs.com (static files on cPanel; see [Deployment](#deployment))
 - **Repository:** _add the GitHub address here_
 
 ## Features
 
-- **Nine sections:** Hero, About Us, Our Services, Why Choose Us, Document Scanning Process (all 11 stages), Industries We Serve, Document Management Capabilities, Contact Us and Footer
+- **Pages:**
+  - Homepage: Hero (with links to the five services), About ASP Infotechs (with Learn More), Our Services (five category cards with View Details), Why Choose ASP Infotechs?, How We Support Your Requirements, a Request a Quote band, Contact (phone, address and enquiry form)
+  - `/about-us/`: company introduction, the company profile from the client document, Why Choose Us and an enquiry band
+  - `/our-services/`: overview of the five categories, each linking to its own page
+  - `/our-services/document-scanning/` (10 scanning services), `/data-entry/` (10 services), `/it-equipment/` (Desktop & Laptop, Printer & Document Scanner sales and services), `/civil-works/` (9 services), `/manpower-supply/` (7 categories)
+- **Header (same on every page):** Home, About Us (the About Us page), Our Services, Contact and a Request a Quote button that opens the enquiry form. The overview lives at `/our-services/` because the server's `.htaccess` still redirects the old SitePad address `/services`.
 - **Content in one file:** every piece of text lives in `src/lib/content.ts`, so content can be updated without touching any component
 - **Responsive:** designed for phones, tablets and desktops, with a slide-down mobile menu
 - **Contact form:** full validation with accessible error messages; enquiries are emailed through [Web3Forms](https://web3forms.com), with a hidden spam trap (see [Environment variables](#environment-variables))
 - **Tap-to-call:** every phone number is a `tel:` link that opens the dialler on phones
-- **Animations in pure CSS:** scroll reveals, a scanner light, floating documents, an animated process timeline, card hover effects, a scroll progress bar. No animation library, and everything switches off for visitors who choose reduced motion
+- **Animations in pure CSS:** scroll reveals, a scanner light, floating documents, card hover effects, a scroll progress bar. No animation library, and everything switches off for visitors who choose reduced motion
 - **SEO:** page metadata, Open Graph sharing image, `robots.txt`, `sitemap.xml` and favicon
 - **Accessible:** one `h1`, a skip link, labelled navigation and form fields, keyboard-friendly menu, text contrast of at least 4.5:1
 
@@ -95,8 +99,10 @@ src/
 │                             # asp-logo.webp (400 px, shown on the site)
 ├── components/
 │   ├── layout/               # Navbar, Footer
-│   ├── sections/             # Hero, About, Services, WhyChoose, Process,
-│   │                         # Industries, DocumentManagement, Contact (+ parts)
+│   ├── sections/             # Hero, About, Services, WhyChoose,
+│   │                         # DocumentManagement, Contact (+ parts).
+│   │                         # Process, ProcessStep, Industries and ItEquipment
+│   │                         # are no longer on the page and can be deleted.
 │   └── ui/                   # shared pieces: Container, ButtonLink, SectionHeading,
 │                             # Honeycomb, HexIcon, Logo, RevealObserver
 ├── lib/
@@ -117,13 +123,13 @@ deploy/
 
 ## Editing the content
 
-All text is in **`src/lib/content.ts`**: company details, navigation, services, the 11 process stages, industries, contact details, form labels and messages, and footer text. Change it there and every section updates.
+All text is in **`src/lib/content.ts`**: company details, navigation, the five service categories, contact details, form labels and messages, and footer text. Change it there and every section updates.
 
 Rules followed for this client:
 
 - The content comes from the client's own material. No statistics, testimonials, certifications or client names have been added.
 - No email address is shown until the client confirms an official one.
-- Some services are listed by name only because no descriptions were supplied.
+- Our Services shows five categories, each with its own page (`next.config.ts` uses `trailingSlash`, so every page is exported as a folder with an `index.html` and needs no server rewrite rules). The service lists on the Data Entry, IT Equipment, Civil Works and Manpower Supply pages are proposals written for the site and must be approved by the company before publication (see the comments in `src/lib/content.ts`). They make no claims about licences, registrations, brands, warranties, staff numbers or past projects; security staff are not offered. The Our Process and Industries sections were removed from the page in December 2026 (their text is still in `content.ts`).
 
 ## How it works
 
@@ -143,15 +149,12 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 
 | Used in | Photographer |
 | --- | --- |
-| Hero background | [Karthik Swarnkar](https://unsplash.com/photos/grayscale-photo-of-person-using-laptop-computer-z5efRi-S138) |
-| Our Process | [Centre for Ageing Better](https://unsplash.com/photos/a-person-holding-a-tablet-q4-N9h6vx8w) |
-| Business Document Scanning | [Wesley Tingey](https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE) |
-| Large Format Document Scanning | [Sven Mieke](https://unsplash.com/photos/brown-pencil-on-white-printing-paper-fteR0e2BzKo) |
-| Medical Records Scanning | [Abdulai Sayni](https://unsplash.com/photos/a-notebook-with-a-stethoscope-on-top-of-it-next-to-a-laptop-u2EjDa_hYJI) |
-| Human Resources Scanning | [Maksym Kaharlytskyi](https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg) |
-| Legal Document Scanning | [Jakub Żerdzicki](https://unsplash.com/photos/man-signing-a-document-with-a-pen-QI6NLgN5XnM) |
-| Document Management System | [Viktor Talashuk](https://unsplash.com/photos/colorful-ring-binders-on-office-shelves-05HLFQu8bFw) |
+| Hero background | [Dylan Gillis](https://images.unsplash.com/photo-1517048676732-d65bc937f952) |
+| Document Scanning & Digitization Services | [Centre for Ageing Better](https://unsplash.com/photos/a-person-holding-a-tablet-q4-N9h6vx8w) |
 | Data Entry Services | [Gorilla ROI Data Connector](https://unsplash.com/photos/hands-typing-on-a-laptop-displaying-a-data-spreadsheet-9fZuqBYlV1w) |
+| IT Equipment | [Qi Li](https://unsplash.com/photos/a-desk-with-a-computer-and-printer-on-it-5Tebpx2JEr4) |
+| Civil Works | [Wasif Ali](https://unsplash.com/photos/construction-workers-in-hard-hats-and-safety-vests-on-site-fBtNXtM4o3k) |
+| Manpower Supply | [Pop & Zebra](https://unsplash.com/photos/a-rack-filled-with-lots-of-yellow-hard-hats-wp81DxKUd1E) |
 | Why Choose Us background | [Scott Graham](https://unsplash.com/photos/person-holding-pencil-near-laptop-computer-5fNmWej4tAA) |
 
 Icons: [Lucide](https://lucide.dev) (ISC License).
@@ -180,3 +183,44 @@ The site is hosted as plain files on cPanel (Apache, no Node.js) at `public_html
 6. Check the live site, then the other apps under `public_html` (`/INV/`, `/mailbox/`) and the `at.` subdomain.
 
 Do not delete or overwrite the `atta`, `INV`, `mailbox` or `mail` folders in `public_html`: they belong to other applications.
+
+### Service page photos
+
+The cards on the Data Entry, IT Equipment, Civil Works and Manpower Supply pages use these photos, also free under the Unsplash License (every one is served from images.unsplash.com; paid Unsplash+ photos are not). Each was checked by eye for relevance, and none is used twice.
+
+| Card | Photographer | Source |
+| --- | --- | --- |
+| Data Entry: Online and Offline Data Entry | Glenn Carstens-Peters | [image](https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d) |
+| Data Entry: Document and Form Data Entry | Mika Baumeister | [image](https://images.unsplash.com/photo-1631540702177-d2b28aa09fb0) |
+| Data Entry: PDF and Image Data Entry | Markus Winkler | [image](https://images.unsplash.com/photo-1586282023639-dbd68e65a9fe) |
+| Data Entry: Handwritten Data Entry | Hannah Olinger | [image](https://images.unsplash.com/photo-1517971071642-34a2d3ecc9cd) |
+| Data Entry: Excel and Spreadsheet Data Entry | Rodrigo Rodrigues | WOLF Λ R T | [image](https://images.unsplash.com/photo-1762558978967-709b17a00415) |
+| Data Entry: Database Creation and Updating | Taylor Vick | [image](https://images.unsplash.com/photo-1558494949-ef010cbdcc31) |
+| Data Entry: Invoice and Financial Data Entry | Kelly Sikkema | [image](https://images.unsplash.com/photo-1772588627373-729b0f47e5bb) |
+| Data Entry: Product Catalogue Data Entry | CHUTTERSNAP | [image](https://images.unsplash.com/photo-1587293852726-70cdb56c2866) |
+| Data Entry: Survey and Questionnaire Data Entry | Zulfugar Karimov | [image](https://images.unsplash.com/photo-1762340275877-32d64414d8aa) |
+| Data Entry: Data Cleaning and Validation | Jakub Żerdzicki | [image](https://images.unsplash.com/photo-1768055105012-4c53791b2877) |
+| IT Equipment: Desktop & Laptop Sales and Services | Andrey Matveev | [image](https://images.unsplash.com/photo-1705494833979-9377fbdee229) |
+| IT Equipment: Printer & Document Scanner Sales and Services | Stanislav Staritsyn | [image](https://images.unsplash.com/photo-1721830834983-f111ad63dbf4) |
+| Civil Works: Building Construction and General Civil Works | Tolu Olubode | [image](https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea) |
+| Civil Works: Building Repairs and Maintenance | Sasun Bughdaryan | [image](https://images.unsplash.com/photo-1768839725085-829e6ac7ac26) |
+| Civil Works: Renovation and Remodelling | Stefan Lehner | [image](https://images.unsplash.com/photo-1634586648651-f1fb9ec10d90) |
+| Civil Works: Plastering and Masonry | Gowtham AGM | [image](https://images.unsplash.com/photo-1704005445445-2747074be8ac) |
+| Civil Works: Flooring and Tile Work | Renovations Certified | [image](https://images.unsplash.com/photo-1731168273756-e02cae42265b) |
+| Civil Works: Painting and Finishing | Theme Photos | [image](https://images.unsplash.com/photo-1562259949-e8e7689d7828) |
+| Civil Works: Waterproofing and Leakage Repairs | Ömer Haktan Bulut | [image](https://images.unsplash.com/photo-1674485169641-bcb2bf6f1df9) |
+| Civil Works: Plumbing and Sanitary Works | bhagya laxmi | [image](https://images.unsplash.com/photo-1749532125405-70950966b0e5) |
+| Civil Works: Interior Partitions and False Ceilings | iKshana Productions | [image](https://images.unsplash.com/photo-1746439307632-cba0f8effbed) |
+| Manpower Supply: Skilled Manpower | Rob Lambert | [image](https://images.unsplash.com/photo-1455165814004-1126a7199f9b) |
+| Manpower Supply: Semi-Skilled Manpower | Remy Gieling | [image](https://images.unsplash.com/photo-1589793463357-5fb813435467) |
+| Manpower Supply: Unskilled and General Workforce | Shubham Verma | [image](https://images.unsplash.com/photo-1577199001468-44c049e7603f) |
+| Manpower Supply: Technical and Maintenance Staff | colsan ltda | [image](https://images.unsplash.com/photo-1615774925655-a0e97fc85c14) |
+| Manpower Supply: Office and Administrative Staff | Arlington Research | [image](https://images.unsplash.com/photo-1560264280-88b68371db39) |
+| Manpower Supply: Data Entry and Back-Office Staff | Mimi Thian | [image](https://images.unsplash.com/photo-1531493731235-b5c309dca387) |
+| Manpower Supply: Housekeeping and Facility Support Staff | Ashwini Chaudhary (Monty) | [image](https://images.unsplash.com/photo-1580256081112-e49377338b7f) |
+
+### Homepage notes (December 2026)
+
+- No email address is shown anywhere: the client has not confirmed one. Add it to `src/lib/content.ts` (contact details) once confirmed.
+- Why Choose Us uses four general themes with plain descriptions; the earlier six points (including "24/7 Online Support") were retired.
+- The Document Management capabilities section (with its dashboard illustration) is no longer on the homepage; it now sits on the Document Scanning & Digitization page, below the ten service cards. The hero's archive mockup (`HeroMockup.tsx`) is unused and can be deleted.
