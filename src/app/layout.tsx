@@ -79,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Before the first paint: enable scroll reveals and start at the top */}
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
-      <body className="min-h-dvh">
+      <body className="min-h-dvh" suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[4px] focus:bg-brand-strong focus:px-5 focus:py-3 focus:text-white"
